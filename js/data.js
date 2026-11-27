@@ -2,6 +2,9 @@
 // 静的サイト版では、ここに書いたスレッドとレスを表示する。
 // 発展5（Flask）・発展6（Table Storage）で本物の投稿データに置きかえる。
 
+// 画像は Azure Blob Storage の images コンテナーから読み込む（発展3）
+const BLOB_BASE = "https://1127keijiban.blob.core.windows.net/images";
+
 const CATEGORIES = [
   { id: "conveni", name: "コンビニ", icon: "🏪" },
   { id: "food", name: "飲食店", icon: "🍔" },
@@ -145,6 +148,14 @@ function averageStar(thread) {
   return sum / thread.replies.length;
 }
 
+// カテゴリのアイコン画像（Blob Storage から表示）
+// 画像が読み込めなかったときは、代わりに絵文字を表示する
+function categoryIconHtml(cat, size) {
+  return `<img class="cat-icon" src="${BLOB_BASE}/${cat.id}.png" alt="${cat.name}"
+    width="${size}" height="${size}"
+    onerror="this.replaceWith(document.createTextNode('${cat.icon}'))">`;
+}
+
 function findCategory(id) {
   return CATEGORIES.find((c) => c.id === id);
 }
@@ -162,7 +173,7 @@ function threadItemHtml(thread) {
       <a class="title" href="thread.html?id=${thread.id}">${maskNgWords(thread.title)}</a>
       <div>${tagHtml(thread.tags)}</div>
       <div class="meta">
-        ${cat.icon} ${cat.name}
+        ${categoryIconHtml(cat, 18)} ${cat.name}
         おすすめ度 <span class="stars">${starText(avg)}</span> ${avg.toFixed(1)}
         レス${thread.replies.length}　${thread.date}作成
       </div>

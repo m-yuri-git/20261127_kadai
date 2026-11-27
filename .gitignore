@@ -1,0 +1,12 @@
+# 接続文字列などの秘密情報は絶対にコミットしない
+.env
+*.PublishSettings
+*.publishsettings
+
+# Python（発展5以降）
+venv/
+__pycache__/
+
+# その他
+node_modules/
+.vscode/

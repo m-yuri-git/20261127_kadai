@@ -9,7 +9,7 @@
 <body>
   <header>
     <div class="header-inner">
-      <a class="logo" href="index.html">バイトーク<small>～高校生のバイト先情報掲示板～</small></a>
+      <a class="logo" href="index.html"><img src="https://1127keijiban.blob.core.windows.net/images/logo.svg" alt="" onerror="this.remove()">バイトーク<small>～高校生のバイト先情報掲示板～</small></a>
       <nav>
         <a href="index.html">ホーム</a>
         <a href="threads.html">スレッド一覧</a>
@@ -20,9 +20,12 @@
 
   <main>
     <section class="hero">
+      <img src="https://1127keijiban.blob.core.windows.net/images/hero.png" alt="笑顔でバイト雑誌を見る高校生" onerror="this.remove()">
+      <div>
       <h1>バイト先のリアルを、高校生どうしで共有しよう！</h1>
       <p>テスト前に休める？ 高校生は多い？ 面接で何を聞かれる？<br>
         求人サイトには書いていない「高校生にとってどうか」がわかる掲示板です。</p>
+      </div>
     </section>
 
     <h2>カテゴリから探す</h2>
@@ -38,14 +41,14 @@
     <p class="notice">⚠ 店長やスタッフの個人名、悪口の書き込みは禁止です。くわしくは <a href="rules.html">豆知識・ルール</a> を読んでください。</p>
   </main>
 
-  <footer>&copy; 2026 バイトーク</footer>
+  <footer>&copy; 2026 バイトーク<br><span class="credit">イラスト：<a href="https://www.irasutoya.com/">いらすとや</a></span></footer>
 
   <script src="js/data.js"></script>
   <script>
     // カテゴリ一覧
     document.getElementById("categories").innerHTML = CATEGORIES.map((c) => `
       <a class="category" href="threads.html?cat=${c.id}">
-        <span class="icon">${c.icon}</span>${c.name}
+        <span class="icon">${categoryIconHtml(c, 56)}</span>${c.name}
       </a>`).join("");
 
     // タグ一覧
