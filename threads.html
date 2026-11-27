@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スレッド一覧 | バイトーク</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">バイトーク<small>～高校生のバイト先情報掲示板～</small></a>
+      <nav>
+        <a href="index.html">ホーム</a>
+        <a href="threads.html">スレッド一覧</a>
+        <a href="rules.html">豆知識・ルール</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="breadcrumb"><a href="index.html">バイトーク</a> &gt; <span id="crumb">すべてのスレッド</span></p>
+    <h2 id="page-title">すべてのスレッド</h2>
+
+    <div class="card">
+      <strong>カテゴリ：</strong>
+      <select id="cat-select"></select>
+      <div class="tag-filter" style="margin-top:8px">
+        <strong>タグで絞り込む：</strong><br>
+        <span id="tag-buttons"></span>
+      </div>
+    </div>
+
+    <div id="thread-list"></div>
+
+    <p style="text-align:center">
+      <button class="btn" id="new-thread-btn">＋ スレッドを立てる</button>
+    </p>
+    <p class="notice" id="new-thread-notice" hidden>
+      スレッドを立てる機能は、Flask版（発展5）で使えるようになる予定です。
+    </p>
+  </main>
+
+  <footer>&copy; 2026 バイトーク</footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    let currentCat = params.get("cat") || "all";
+    const selectedTags = new Set(params.get("tag") ? [params.get("tag")] : []);
+
+    // カテゴリのプルダウン
+    const select = document.getElementById("cat-select");
+    select.innerHTML = `<option value="all">すべて</option>` +
+      CATEGORIES.map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join("");
+    select.value = currentCat;
+    select.addEventListener("change", () => {
+      currentCat = select.value;
+      render();
+    });
+
+    // タグのボタン
+    const tagArea = document.getElementById("tag-buttons");
+    tagArea.innerHTML = TAGS.map((t) => `<button type="button" data-tag="${t}">#${t}</button>`).join("");
+    tagArea.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tag;
+        if (selectedTags.has(tag)) {
+          selectedTags.delete(tag);
+        } else {
+          selectedTags.add(tag);
+        }
+        render();
+      });
+    });
+
+    function render() {
+      const cat = findCategory(currentCat);
+      const title = cat ? `${cat.icon} ${cat.name}` : "すべてのスレッド";
+      document.getElementById("page-title").textContent = title;
+      document.getElementById("crumb").textContent = title;
+
+      tagArea.querySelectorAll("button").forEach((btn) => {
+        btn.classList.toggle("active", selectedTags.has(btn.dataset.tag));
+      });
+
+      // カテゴリと、選んだタグをすべて持つスレッドだけ表示
+      const list = THREADS.filter((t) =>
+        (currentCat === "all" || t.category === currentCat) &&
+        [...selectedTags].every((tag) => t.tags.includes(tag))
+      );
+
+      document.getElementById("thread-list").innerHTML = list.length
+        ? list.map(threadItemHtml).join("")
+        : `<p class="empty">条件に合うスレッドはまだありません。</p>`;
+    }
+
+    document.getElementById("new-thread-btn").addEventListener("click", () => {
+      document.getElementById("new-thread-notice").hidden = false;
+    });
+
+    render();
+  </script>
+</body>
+</html>

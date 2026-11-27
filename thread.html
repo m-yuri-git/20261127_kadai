@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スレッド | バイトーク</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">バイトーク<small>～高校生のバイト先情報掲示板～</small></a>
+      <nav>
+        <a href="index.html">ホーム</a>
+        <a href="threads.html">スレッド一覧</a>
+        <a href="rules.html">豆知識・ルール</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p class="breadcrumb" id="crumb"></p>
+    <div id="thread"></div>
+
+    <h2>レスを書く</h2>
+    <form class="card" id="reply-form">
+      <label for="name">名前</label>
+      <input type="text" id="name" value="名無しの高校生">
+
+      <label for="good">良かった点</label>
+      <textarea id="good" placeholder="例：テスト前は2週間前に言えば休めた"></textarea>
+
+      <label for="hard">大変だった点</label>
+      <textarea id="hard" placeholder="例：夕方は混んでいて忙しい"></textarea>
+
+      <label>高校生へのおすすめ度</label>
+      <div class="star-select">
+        <label><input type="radio" name="star" value="1"> ★1</label>
+        <label><input type="radio" name="star" value="2"> ★2</label>
+        <label><input type="radio" name="star" value="3" checked> ★3</label>
+        <label><input type="radio" name="star" value="4"> ★4</label>
+        <label><input type="radio" name="star" value="5"> ★5</label>
+      </div>
+
+      <p class="meta">※ 店長やスタッフの個人名は書かないでください。悪口になりやすい言葉は「＊＊＊」で表示されます。</p>
+      <button type="submit" class="btn">投稿する</button>
+      <p class="notice" id="reply-notice" hidden>
+        レスの投稿は、Flask版（発展5）で使えるようになる予定です。
+      </p>
+    </form>
+  </main>
+
+  <footer>&copy; 2026 バイトーク</footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    const id = Number(new URLSearchParams(location.search).get("id"));
+    const thread = THREADS.find((t) => t.id === id);
+    const area = document.getElementById("thread");
+
+    if (!thread) {
+      area.innerHTML = `<p class="empty">スレッドが見つかりませんでした。<br><a href="threads.html">スレッド一覧へ戻る</a></p>`;
+      document.getElementById("reply-form").hidden = true;
+    } else {
+      const cat = findCategory(thread.category);
+      const avg = averageStar(thread);
+      document.title = `${thread.title} | バイトーク`;
+      document.getElementById("crumb").innerHTML =
+        `<a href="index.html">バイトーク</a> &gt; <a href="threads.html?cat=${cat.id}">${cat.name}</a> &gt; ${maskNgWords(thread.title)}`;
+
+      const repliesHtml = thread.replies.map((r, i) => `
+        <div class="card">
+          <div class="res-head">
+            ${i + 2}. <span class="name">${maskNgWords(r.name)}</span>　${r.date}
+            おすすめ度 <span class="stars">${starText(r.star)}</span>
+          </div>
+          <p class="good">${maskNgWords(r.good)}</p>
+          <p class="hard">${maskNgWords(r.hard)}</p>
+        </div>`).join("");
+
+      area.innerHTML = `
+        <h2>${maskNgWords(thread.title)}</h2>
+        <div>${tagHtml(thread.tags)}</div>
+        <p class="meta">平均おすすめ度 <span class="stars">${starText(avg)}</span> ${avg.toFixed(1)}（${thread.replies.length}件）</p>
+        <div class="card">
+          <div class="res-head">1. <span class="name">名無しの高校生（スレ主）</span>　${thread.date}</div>
+          <p>${maskNgWords(thread.body)}</p>
+        </div>
+        ${repliesHtml}`;
+    }
+
+    document.getElementById("reply-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("reply-notice").hidden = false;
+    });
+  </script>
+</body>
+</html>

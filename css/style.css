@@ -1,0 +1,301 @@
+/* ===== バイトーク 共通スタイル ===== */
+:root {
+  --main: #ff8a3d;
+  --main-dark: #e86a15;
+  --sub: #2bb5a0;
+  --bg: #fff8f1;
+  --card: #ffffff;
+  --text: #333333;
+  --muted: #888888;
+  --border: #f0e0d0;
+  --star: #ffb400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--main-dark);
+}
+
+/* ----- ヘッダー ----- */
+header {
+  background: var(--main);
+  color: #fff;
+  padding: 12px 20px;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.logo small {
+  font-size: 0.8rem;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 16px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ----- メイン ----- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h2 {
+  border-left: 6px solid var(--main);
+  padding-left: 10px;
+  margin-top: 32px;
+}
+
+.hero {
+  background: linear-gradient(135deg, #ffb77a, #ff8a3d);
+  color: #fff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.6rem;
+}
+
+.hero p {
+  margin: 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+/* ----- カテゴリ ----- */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.category {
+  display: block;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 8px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+  transition: transform 0.1s, border-color 0.1s;
+}
+
+.category:hover {
+  transform: translateY(-2px);
+  border-color: var(--main);
+}
+
+.category .icon {
+  display: block;
+  font-size: 2.2rem;
+}
+
+/* ----- タグ ----- */
+.tag {
+  display: inline-block;
+  background: #e6f7f4;
+  color: #1c8a79;
+  border-radius: 999px;
+  padding: 1px 10px;
+  margin: 2px 4px 2px 0;
+  font-size: 0.85rem;
+}
+
+.tag-filter button {
+  border: 2px solid var(--sub);
+  background: #fff;
+  color: var(--sub);
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin: 4px 4px 4px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.tag-filter button.active {
+  background: var(--sub);
+  color: #fff;
+}
+
+/* ----- スレッド一覧 ----- */
+.thread-item a.title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.thread-item a.title:hover {
+  text-decoration: underline;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stars {
+  color: var(--star);
+  letter-spacing: 1px;
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ----- レス ----- */
+.res-head {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.res-head .name {
+  color: #2a8a3a;
+  font-weight: bold;
+}
+
+.good::before {
+  content: "👍 良かった点：";
+  font-weight: bold;
+  color: var(--sub);
+}
+
+.hard::before {
+  content: "💦 大変だった点：";
+  font-weight: bold;
+  color: var(--main-dark);
+}
+
+.good,
+.hard {
+  margin: 4px 0;
+}
+
+/* ----- フォーム ----- */
+form label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+form input[type="text"],
+form textarea,
+form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+form textarea {
+  min-height: 70px;
+}
+
+.star-select label {
+  display: inline-block;
+  font-weight: normal;
+  margin-right: 12px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--main);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 16px;
+}
+
+.btn:hover {
+  background: var(--main-dark);
+}
+
+.notice {
+  background: #fff3cd;
+  border: 1px solid #ffe08a;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 24px;
+}
+
+/* ----- 豆知識 ----- */
+.tips li {
+  margin-bottom: 8px;
+}
+
+/* ----- フッター ----- */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 24px 12px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+  nav a {
+    margin-left: 0;
+    margin-right: 14px;
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>バイトーク ～高校生のバイト先情報掲示板～</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="logo" href="index.html">バイトーク<small>～高校生のバイト先情報掲示板～</small></a>
+      <nav>
+        <a href="index.html">ホーム</a>
+        <a href="threads.html">スレッド一覧</a>
+        <a href="rules.html">豆知識・ルール</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>バイト先のリアルを、高校生どうしで共有しよう！</h1>
+      <p>テスト前に休める？ 高校生は多い？ 面接で何を聞かれる？<br>
+        求人サイトには書いていない「高校生にとってどうか」がわかる掲示板です。</p>
+    </section>
+
+    <h2>カテゴリから探す</h2>
+    <div class="categories" id="categories"></div>
+
+    <h2>タグから探す</h2>
+    <div id="tags"></div>
+
+    <h2>新着スレッド</h2>
+    <div id="new-threads"></div>
+    <p style="text-align:center"><a class="btn" href="threads.html">スレッドをもっと見る</a></p>
+
+    <p class="notice">⚠ 店長やスタッフの個人名、悪口の書き込みは禁止です。くわしくは <a href="rules.html">豆知識・ルール</a> を読んでください。</p>
+  </main>
+
+  <footer>&copy; 2026 バイトーク</footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    // カテゴリ一覧
+    document.getElementById("categories").innerHTML = CATEGORIES.map((c) => `
+      <a class="category" href="threads.html?cat=${c.id}">
+        <span class="icon">${c.icon}</span>${c.name}
+      </a>`).join("");
+
+    // タグ一覧
+    document.getElementById("tags").innerHTML = TAGS.map((t) =>
+      `<a class="tag" href="threads.html?tag=${encodeURIComponent(t)}">#${t}</a>`).join("");
+
+    // 新着スレッド（作成日が新しい順に3件）
+    const newest = [...THREADS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    document.getElementById("new-threads").innerHTML = newest.map(threadItemHtml).join("");
+  </script>
+</body>
+</html>
